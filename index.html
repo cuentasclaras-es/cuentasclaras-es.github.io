@@ -498,6 +498,22 @@ footer a{color:var(--gris)}
   dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
 })();
 </script>
+<!-- Oferta de lanzamiento: código LANZAMIENTO20 (-20 %) hasta el 15-12-2026 a las 23:59 de Madrid. Pasada la fecha no hace nada y vuelve a 9,90 €. -->
+<script>
+(function(){
+  var FIN=Date.parse('2026-12-15T22:59:00Z'), CODIGO='LANZAMIENTO20';
+  if(Date.now()>=FIN)return;
+  function conCodigo(a){ var u=a.getAttribute('href')||''; if(u.indexOf('/l/cuentas-claras/'+CODIGO)>=0)return; a.setAttribute('href',u.replace('/l/cuentas-claras','/l/cuentas-claras/'+CODIGO)); }
+  document.querySelectorAll('a[href*="gumroad.com/l/cuentas-claras"]').forEach(conCodigo);
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href*="gumroad.com/l/cuentas-claras"]'); if(a)conCodigo(a); },true);
+  var b=document.querySelector('.promo'); if(b)b.innerHTML='🚀 Oferta de lanzamiento: <b>‑20 %</b> hasta el 15 de diciembre · <b>7,91 €</b> en vez de 9,90 €';
+  var p=document.querySelector('.hero .precio');
+  if(p)p.innerHTML='<b>7,91 €</b><span class="antes">9,90 €</span><span class="etq-promo">‑20 % lanzamiento</span><small>IVA incluido · pago único · hasta el 15-12</small>';
+  document.querySelectorAll('.top .pt').forEach(function(s){s.textContent=' · 7,91 €'});
+  document.querySelectorAll('a.btn').forEach(function(a){ a.childNodes.forEach(function(n){ if(n.nodeType===3&&n.nodeValue.indexOf('9,90 €')>=0)n.nodeValue=n.nodeValue.replace('9,90 €','7,91 €'); }); });
+  window.CC_OFERTA='<b>Oferta de lanzamiento: ‑20 % hasta el 15 de diciembre</b>, se queda en <b>7,91 € con IVA</b> (el descuento ya va puesto en el botón de compra). ';
+})();
+</script>
 <!-- Contador de visitas sin cookies (GoatCounter) -->
 <script>
 /* Medición: de dónde viene cada visita y cada clic en Comprar (GoatCounter, sin cookies) */
@@ -575,7 +591,7 @@ footer a{color:var(--gris)}
     {k:['recibo','recibe','descarga','descargar','llega','entrega','enlace','archivo','correo','email','mail'], t:'Al pagar, Gumroad te envía un <b>correo con el enlace de descarga</b> del Excel y del vídeo tutorial. También puedes descargarlo en ese momento desde la página de compra.'},
     {k:['suscripcion','mensual','unico','renovar','cuota','siempre'], t:'Es un <b>pago único</b>: lo pagas una vez y la plantilla es tuya. Sin suscripciones.'},
     {k:['pagar','pago','tarjeta','paypal','bizum','google pay','apple pay','transferencia'], t:'Puedes pagar con <b>tarjeta, Google Pay o PayPal</b> a través de Gumroad, que gestiona el cobro y la entrega. Bizum y transferencia no están disponibles.'},
-    {k:['iva','8,18','818','impuesto','precio','cuesta','caro','euros','cuanto'], t:'Ahora tiene <b>precio de lanzamiento: 9,90 € con IVA</b> si compras desde España (antes 14,90 €). En la página de Gumroad verás 8,18 € y el IVA se añade al pagar. Desde otro país de la UE el total cambia un poco según su IVA.'},
+    {k:['iva','8,18','818','impuesto','precio','cuesta','caro','euros','cuanto'], t:(window.CC_OFERTA||'')+'Ahora tiene <b>precio de lanzamiento: 9,90 € con IVA</b> si compras desde España (antes 14,90 €). En la página de Gumroad verás 8,18 € y el IVA se añade al pagar. Desde otro país de la UE el total cambia un poco según su IVA.'},
     {k:['devolucion','devolv','reembols','reembolso','garantia','gusta'], t:'Al ser un producto digital que se descarga al momento, <b>no se hacen devoluciones</b>. Si el archivo no se abre o no funciona bien, escribe a '+'<a href="mailto:'+CORREO+'">'+CORREO+'</a> y se soluciona. Antes de comprar puedes ver las capturas, la calculadora y el vídeo de esta página.'},
     {k:['factura','justificante','ticket'], t:'Gumroad te envía un <b>recibo de la compra</b> por correo al pagar.'},
     {k:['paga','pagas','extra','14','12','nomina','sueldo'], t:'Sí, tiene en cuenta las <b>pagas extra</b>: en Ajustes eliges si cobras 12 o 14 pagas y la plantilla se adapta, también si no tienes pagas extra.'},
@@ -587,7 +603,7 @@ footer a{color:var(--gris)}
     {k:['dificil','facil','saber','tutorial','aprender','complicado','formulas'], t:'No hace falta saber Excel: solo escribes en las celdas de color y el resto se calcula solo. Incluye un <b>vídeo tutorial de 3 minutos</b>. Las hojas están protegidas para que no rompas nada sin querer.'},
     {k:['ejemplo','datos de ejemplo','borrar','empezar'], t:'Viene con <b>datos de ejemplo</b> para que veas cómo funciona. Se borran en un momento y empiezas con los tuyos desde la hoja Ajustes.'},
     {k:['hojas','incluye','trae','contiene','que tiene'], t:'Incluye 10 hojas: Inicio, Movimientos, Resumen del mes, Tu año, Ajustes, Gastos anuales, Huchas, Pareja, Tarjetas y deudas y Reto de las 52 semanas. Y el vídeo tutorial.'},
-    {k:['comprar','quiero','adquirir','donde'], t:'Puedes comprarla aquí: <a href="'+COMPRA+'">comprar por 9,90 €</a>.'},
+    {k:['comprar','quiero','adquirir','donde'], t:'Puedes comprarla aquí: <a href="'+COMPRA+'">comprar por '+(window.CC_OFERTA?'7,91':'9,90')+' €</a>.'},
     {k:['hola','buenas','buenos'], t:'¡Hola! Pregúntame lo que quieras sobre la plantilla, o toca una de las preguntas de abajo.'},
     {k:['gracias','vale','perfecto','genial'], t:'¡A ti! Si te surge otra duda, aquí estoy.'}
   ];
