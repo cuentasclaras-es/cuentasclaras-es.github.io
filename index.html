@@ -391,7 +391,7 @@ footer a{color:var(--gris)}
     <div class="faq rev d1">
       <details><summary>¿Qué necesito para usarla?</summary><div class="resp">Microsoft Excel en el ordenador (Microsoft 365 o Excel 2016 o posterior). Está hecha y probada en Excel para Windows. Google Sheets, Numbers y las versiones para móvil no son compatibles: se pierden el diseño y los botones.</div></details>
       <details><summary>¿Cómo la recibo?</summary><div class="resp">Al pagar, Gumroad te manda un correo con el enlace de descarga del Excel y del vídeo tutorial. También puedes descargarlo en ese momento desde la página de compra.</div></details>
-      <details><summary>¿Es un pago único?</summary><div class="resp">Sí. En España pagas 9,90 € con IVA una sola vez y la plantilla es tuya. Sin suscripciones.</div></details>
+      <details><summary>¿Es un pago único?</summary><div class="resp" id="resp-pago">Sí. En España pagas 9,90 € con IVA una sola vez y la plantilla es tuya. Sin suscripciones.</div></details>
       <details><summary>¿Cómo puedo pagar?</summary><div class="resp">Con tarjeta, Google Pay o PayPal, a través de Gumroad, la plataforma que gestiona el cobro, el IVA y la entrega del archivo. Esta web no guarda ningún dato de pago.</div></details>
       <details><summary>¿Sirve si no tengo pagas extra?</summary><div class="resp">Sí. En Ajustes eliges 12 o 14 pagas y la plantilla se adapta.</div></details>
       <details><summary>¿Mis datos van a algún sitio?</summary><div class="resp">No. Es un archivo de Excel que se queda en tu ordenador. No se conecta a internet ni a tu banco. La calculadora de esta página tampoco guarda ni envía nada.</div></details>
@@ -511,6 +511,7 @@ footer a{color:var(--gris)}
   if(p)p.innerHTML='<b>7,91 €</b><span class="antes">9,90 €</span><span class="etq-promo">‑20 % lanzamiento</span><small>IVA incluido · pago único · hasta el 15-12</small>';
   document.querySelectorAll('.top .pt').forEach(function(s){s.textContent=' · 7,91 €'});
   document.querySelectorAll('a.btn').forEach(function(a){ a.childNodes.forEach(function(n){ if(n.nodeType===3&&n.nodeValue.indexOf('9,90 €')>=0)n.nodeValue=n.nodeValue.replace('9,90 €','7,91 €'); }); });
+  var f=document.getElementById('resp-pago'); if(f)f.innerHTML='Sí. Pagas una sola vez y la plantilla es tuya, sin suscripciones. Ahora, con la <b>oferta de lanzamiento (‑20 % hasta el 15 de diciembre)</b>, son <b>7,91 € con IVA</b> en España; después, 9,90 €.';
   window.CC_OFERTA='<b>Oferta de lanzamiento: ‑20 % hasta el 15 de diciembre</b>, se queda en <b>7,91 € con IVA</b> (el descuento ya va puesto en el botón de compra). ';
 })();
 </script>
