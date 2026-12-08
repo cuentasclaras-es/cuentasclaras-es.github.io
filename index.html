@@ -498,18 +498,18 @@ footer a{color:var(--gris)}
   dlg.addEventListener('click', function(e){ if(e.target===dlg) dlg.close(); });
 })();
 </script>
-<!-- Oferta de lanzamiento: rebaja del 20 % puesta en Payhip hasta el 15-12-2026 a las 23:59 de Madrid. Aquí solo se cambian los textos; pasada la fecha vuelve a 9,90 €. -->
+<!-- Oferta de lanzamiento: rebaja de 1,99 € (≈ −20 %) puesta en Payhip hasta el 15-12-2026 a las 23:59 de Madrid. Aquí solo se cambian los textos; pasada la fecha vuelve a 9,90 €. -->
 <script>
 (function(){
   var FIN=Date.parse('2026-12-15T22:59:00Z');
   if(Date.now()>=FIN)return;
-  var b=document.querySelector('.promo'); if(b)b.innerHTML='🚀 Oferta de lanzamiento: <b>‑20 %</b> hasta el 15 de diciembre · <b>7,92 €</b> en vez de 9,90 €';
+  var b=document.querySelector('.promo'); if(b)b.innerHTML='🚀 Oferta de lanzamiento: <b>‑20 %</b> hasta el 15 de diciembre · <b>7,91 €</b> en vez de 9,90 €';
   var p=document.querySelector('.hero .precio');
-  if(p)p.innerHTML='<b>7,92 €</b><span class="antes">9,90 €</span><span class="etq-promo">‑20 % lanzamiento</span><small>IVA incluido · pago único · hasta el 15-12</small>';
-  document.querySelectorAll('.top .pt').forEach(function(s){s.textContent=' · 7,92 €'});
-  document.querySelectorAll('a.btn').forEach(function(a){ a.childNodes.forEach(function(n){ if(n.nodeType===3&&n.nodeValue.indexOf('9,90 €')>=0)n.nodeValue=n.nodeValue.replace('9,90 €','7,92 €'); }); });
-  var f=document.getElementById('resp-pago'); if(f)f.innerHTML='Sí. Pagas una sola vez y la plantilla es tuya, sin suscripciones. Ahora, con la <b>oferta de lanzamiento (‑20 % hasta el 15 de diciembre)</b>, son <b>7,92 € con IVA</b> en España; después, 9,90 €.';
-  window.CC_OFERTA='<b>Oferta de lanzamiento: ‑20 % hasta el 15 de diciembre</b>, se queda en <b>7,92 € con IVA</b> (el descuento se aplica solo al pagar). ';
+  if(p)p.innerHTML='<b>7,91 €</b><span class="antes">9,90 €</span><span class="etq-promo">‑20 % lanzamiento</span><small>IVA incluido · pago único · hasta el 15-12</small>';
+  document.querySelectorAll('.top .pt').forEach(function(s){s.textContent=' · 7,91 €'});
+  document.querySelectorAll('a.btn').forEach(function(a){ a.childNodes.forEach(function(n){ if(n.nodeType===3&&n.nodeValue.indexOf('9,90 €')>=0)n.nodeValue=n.nodeValue.replace('9,90 €','7,91 €'); }); });
+  var f=document.getElementById('resp-pago'); if(f)f.innerHTML='Sí. Pagas una sola vez y la plantilla es tuya, sin suscripciones. Ahora, con la <b>oferta de lanzamiento (‑20 % hasta el 15 de diciembre)</b>, son <b>7,91 € con IVA</b> en España; después, 9,90 €.';
+  window.CC_OFERTA='<b>Oferta de lanzamiento: ‑20 % hasta el 15 de diciembre</b>, se queda en <b>7,91 € con IVA</b> (el descuento se aplica solo al pagar). ';
 })();
 </script>
 <!-- Contador de visitas sin cookies (GoatCounter) -->
@@ -599,7 +599,7 @@ footer a{color:var(--gris)}
     {k:['dificil','facil','saber','tutorial','aprender','complicado','formulas'], t:'No hace falta saber Excel: solo escribes en las celdas de color y el resto se calcula solo. Incluye un <b>vídeo tutorial de 3 minutos</b>. Las hojas están protegidas para que no rompas nada sin querer.'},
     {k:['ejemplo','datos de ejemplo','borrar','empezar'], t:'Viene con <b>datos de ejemplo</b> para que veas cómo funciona. Se borran en un momento y empiezas con los tuyos desde la hoja Ajustes.'},
     {k:['hojas','incluye','trae','contiene','que tiene'], t:'Incluye 10 hojas: Inicio, Movimientos, Resumen del mes, Tu año, Ajustes, Gastos anuales, Huchas, Pareja, Tarjetas y deudas y Reto de las 52 semanas. Y el vídeo tutorial.'},
-    {k:['comprar','quiero','adquirir','donde'], t:'Puedes comprarla aquí: <a href="'+COMPRA+'">comprar por '+(window.CC_OFERTA?'7,92':'9,90')+' €</a>.'},
+    {k:['comprar','quiero','adquirir','donde'], t:'Puedes comprarla aquí: <a href="'+COMPRA+'">comprar por '+(window.CC_OFERTA?'7,91':'9,90')+' €</a>.'},
     {k:['hola','buenas','buenos'], t:'¡Hola! Pregúntame lo que quieras sobre la plantilla, o toca una de las preguntas de abajo.'},
     {k:['gracias','vale','perfecto','genial'], t:'¡A ti! Si te surge otra duda, aquí estoy.'}
   ];
