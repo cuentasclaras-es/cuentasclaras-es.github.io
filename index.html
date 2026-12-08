@@ -248,7 +248,7 @@ footer a{color:var(--gris)}
   <div class="promo" style="display:block">🚀 Precio de lanzamiento: <b>9,90 €</b> en vez de 14,90 €</div>
   <div class="wrap">
     <a class="marca" href="#"><img src="img/logo.png" alt="Cuentas Claras" width="34" height="34"><span class="nom">Cuentas Claras</span></a>
-    <a class="btn peq" href="https://soriabloom2.gumroad.com/l/cuentas-claras?wanted=true">Comprar<span class="pt"> · 9,90 €</span></a>
+    <a class="btn peq" href="https://soriabloom2.gumroad.com/l/cuentas-claras?wanted=true" data-gumroad-overlay-checkout="true">Comprar<span class="pt"> · 9,90 €</span></a>
   </div>
 </header>
 
@@ -260,7 +260,7 @@ footer a{color:var(--gris)}
       <h1>Que ningún recibo te pille <span class="mark">por sorpresa</span>.</h1>
       <p class="sub">La cuesta de enero, el IBI, el seguro del coche, la vuelta al cole… Cuentas Claras te dice <b>cuánto apartar cada mes</b> para que, cuando llegue el recibo, el dinero ya esté ahí.</p>
       <div class="precio"><b>9,90 €</b><span class="antes">14,90 €</span><span class="etq-promo">Precio de lanzamiento</span><small>IVA incluido · pago único</small></div>
-      <a class="btn" id="cta-hero" href="https://soriabloom2.gumroad.com/l/cuentas-claras?wanted=true">Quiero la plantilla <span class="flecha">→</span></a>
+      <a class="btn" id="cta-hero" href="https://soriabloom2.gumroad.com/l/cuentas-claras?wanted=true" data-gumroad-overlay-checkout="true">Quiero la plantilla <span class="flecha">→</span></a>
       <div class="confianza"><span>Descarga inmediata</span><span>Vídeo tutorial</span><span>Tarjeta o PayPal</span></div>
       <p class="nota etsy">¿Prefieres comprar en Etsy? <a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">También está allí →</a></p>
     </div>
@@ -405,7 +405,7 @@ footer a{color:var(--gris)}
     <div class="cierre rev">
       <h2>Este año, que no te pille nada.</h2>
       <p>Una plantilla, una cifra al mes y los pagos grandes del año bajo control.</p>
-      <a class="btn claro" href="https://soriabloom2.gumroad.com/l/cuentas-claras?wanted=true">Comprar por 9,90 € <span class="flecha">→</span></a>
+      <a class="btn claro" href="https://soriabloom2.gumroad.com/l/cuentas-claras?wanted=true" data-gumroad-overlay-checkout="true">Comprar por 9,90 € <span class="flecha">→</span></a>
       <p class="nota">IVA incluido · descarga inmediata · tarjeta o PayPal</p>
       <p class="nota etsy">También disponible en <a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">Etsy</a></p>
     </div>
@@ -420,7 +420,7 @@ footer a{color:var(--gris)}
   </div>
 </footer>
 
-<div class="pegado" id="pegado"><a class="btn" href="https://soriabloom2.gumroad.com/l/cuentas-claras?wanted=true">Comprar · 9,90 € <span class="flecha">→</span></a></div>
+<div class="pegado" id="pegado"><a class="btn" href="https://soriabloom2.gumroad.com/l/cuentas-claras?wanted=true" data-gumroad-overlay-checkout="true">Comprar · 9,90 € <span class="flecha">→</span></a></div>
 
 <dialog class="zoom" id="zoom"><button type="button" aria-label="Cerrar" id="cerrar">×</button><img id="zoomimg" alt=""></dialog>
 
@@ -536,7 +536,7 @@ footer a{color:var(--gris)}
 </script>
 <script data-goatcounter="https://cuentasclaras.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- Pago de Gumroad encima de la página (si no carga, los enlaces abren la ficha de Gumroad) -->
-<script src="https://gumroad.com/js/gumroad.js" async></script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 <!-- ===== Asistente de dudas (sin IA, sin datos enviados) ===== -->
 <style>
 #ayuda-btn{position:fixed;right:16px;bottom:16px;z-index:45;width:58px;height:58px;border-radius:50%;border:0;background:var(--verde-osc);color:#fff;font-size:26px;cursor:pointer;box-shadow:0 12px 28px -10px rgba(23,58,44,.7);display:grid;place-items:center;transition:transform .2s}
@@ -604,7 +604,7 @@ footer a{color:var(--gris)}
     {k:['dificil','facil','saber','tutorial','aprender','complicado','formulas'], t:'No hace falta saber Excel: solo escribes en las celdas de color y el resto se calcula solo. Incluye un <b>vídeo tutorial de 3 minutos</b>. Las hojas están protegidas para que no rompas nada sin querer.'},
     {k:['ejemplo','datos de ejemplo','borrar','empezar'], t:'Viene con <b>datos de ejemplo</b> para que veas cómo funciona. Se borran en un momento y empiezas con los tuyos desde la hoja Ajustes.'},
     {k:['hojas','incluye','trae','contiene','que tiene'], t:'Incluye 10 hojas: Inicio, Movimientos, Resumen del mes, Tu año, Ajustes, Gastos anuales, Huchas, Pareja, Tarjetas y deudas y Reto de las 52 semanas. Y el vídeo tutorial.'},
-    {k:['comprar','quiero','adquirir','donde'], t:'Puedes comprarla aquí: <a href="'+COMPRA+'">comprar por '+(window.CC_OFERTA?'7,91':'9,90')+' €</a>.'},
+    {k:['comprar','quiero','adquirir','donde'], t:'Puedes comprarla aquí: <a href="'+COMPRA+'" data-gumroad-overlay-checkout="true">comprar por '+(window.CC_OFERTA?'7,91':'9,90')+' €</a>.'},
     {k:['hola','buenas','buenos'], t:'¡Hola! Pregúntame lo que quieras sobre la plantilla, o toca una de las preguntas de abajo.'},
     {k:['gracias','vale','perfecto','genial'], t:'¡A ti! Si te surge otra duda, aquí estoy.'}
   ];
