@@ -240,6 +240,13 @@ footer a{color:var(--gris)}
   .rev{opacity:1;transform:none}
   .hero h1 .mark::after{transform:none}
 }
+.hero-mini{display:none}
+.garantia{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--verde-osc)}
+@media (max-width:759px){
+  .hero-mini{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);box-shadow:0 14px 30px -18px rgba(23,58,44,.5);margin:-4px 0 18px;height:190px;object-fit:cover;object-position:50% 0}
+  .hero .sub{margin:14px 0 18px;font-size:16px}
+  .hero h1{font-size:34px}
+}
 </style>
 </head>
 <body>
@@ -259,8 +266,10 @@ footer a{color:var(--gris)}
       <span class="eyebrow"><i></i>Plantilla de Excel · España</span>
       <h1>Que ningún recibo te pille <span class="mark">por sorpresa</span>.</h1>
       <p class="sub">La cuesta de enero, el IBI, el seguro del coche, la vuelta al cole… Cuentas Claras te dice <b>cuánto apartar cada mes</b> para que, cuando llegue el recibo, el dinero ya esté ahí.</p>
+      <img class="hero-mini" src="img/inicio.webp" alt="Captura real de la plantilla" width="1200" height="728">
       <div class="precio"><b>9,90 €</b><span class="antes">14,90 €</span><span class="etq-promo">Precio de lanzamiento</span><small>IVA incluido · pago único</small></div>
       <a class="btn" id="cta-hero" href="https://payhip.com/buy?link=WeNMf">Quiero la plantilla <span class="flecha">→</span></a>
+      <p class="garantia">Si no te sirve, te devuelvo el dinero en 14 días.</p>
       <div class="confianza"><span>Descarga inmediata</span><span>Vídeo tutorial</span><span>Tarjeta o PayPal</span></div>
       <p class="nota etsy">¿Prefieres comprar en Etsy? <a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">También está allí →</a></p>
     </div>
@@ -395,7 +404,7 @@ footer a{color:var(--gris)}
       <details><summary>¿Cómo puedo pagar?</summary><div class="resp">Con tarjeta o PayPal, a través de Payhip, la plataforma que gestiona el cobro, el IVA y la entrega del archivo. Esta web no guarda ningún dato de pago.</div></details>
       <details><summary>¿Sirve si no tengo pagas extra?</summary><div class="resp">Sí. En Ajustes eliges 12 o 14 pagas y la plantilla se adapta.</div></details>
       <details><summary>¿Mis datos van a algún sitio?</summary><div class="resp">No. Es un archivo de Excel que se queda en tu ordenador. No se conecta a internet ni a tu banco. La calculadora de esta página tampoco guarda ni envía nada.</div></details>
-      <details><summary>¿Y si no me gusta?</summary><div class="resp">Al ser un producto digital que se descarga al momento, no se hacen devoluciones. Si el archivo no se abre o no funciona bien, escríbeme y lo soluciono. Por eso tienes aquí capturas reales, una calculadora y un vídeo antes de comprar.</div></details>
+      <details><summary>¿Y si no me gusta?</summary><div class="resp">Si en los 14 días siguientes a la compra ves que no te sirve, escríbeme a <a href="mailto:cuentasclaras.es@outlook.es">cuentasclaras.es@outlook.es</a> y te devuelvo el dinero, sin tener que explicar el motivo. Y si el archivo no se abre o falla algo, también lo soluciono.</div></details>
     </div>
   </div>
 </section>
@@ -590,7 +599,7 @@ footer a{color:var(--gris)}
     {k:['suscripcion','mensual','unico','renovar','cuota','siempre'], t:'Es un <b>pago único</b>: lo pagas una vez y la plantilla es tuya. Sin suscripciones.'},
     {k:['pagar','pago','tarjeta','paypal','bizum','google pay','apple pay','transferencia'], t:'Puedes pagar con <b>tarjeta o PayPal</b> a través de Payhip, que gestiona el cobro y la entrega. Bizum y transferencia no están disponibles.'},
     {k:['iva','8,18','818','impuesto','precio','cuesta','caro','euros','cuanto'], t:(window.CC_OFERTA||'')+'Ahora tiene <b>precio de lanzamiento: 9,90 € con IVA</b> si compras desde España (antes 14,90 €). El IVA ya va incluido en el precio.'},
-    {k:['devolucion','devolv','reembols','reembolso','garantia','gusta'], t:'Al ser un producto digital que se descarga al momento, <b>no se hacen devoluciones</b>. Si el archivo no se abre o no funciona bien, escribe a '+'<a href="mailto:'+CORREO+'">'+CORREO+'</a> y se soluciona. Antes de comprar puedes ver las capturas, la calculadora y el vídeo de esta página.'},
+    {k:['devolucion','devolv','reembols','reembolso','garantia','gusta'], t:'Sí: si en los <b>14 días</b> siguientes a la compra ves que no te sirve, escribe a '+'<a href="mailto:'+CORREO+'">'+CORREO+'</a> y se te devuelve el dinero, sin tener que dar explicaciones.'},
     {k:['factura','justificante','ticket'], t:'Al pagar te llega un <b>recibo de la compra</b> por correo.'},
     {k:['paga','pagas','extra','14','12','nomina','sueldo'], t:'Sí, tiene en cuenta las <b>pagas extra</b>: en Ajustes eliges si cobras 12 o 14 pagas y la plantilla se adapta, también si no tienes pagas extra.'},
     {k:['anual','anuales','ibi','seguro','navidad','itv','colegio','apartar','hucha'], t:'En <b>Gastos anuales</b> apuntas los pagos de una vez al año (IBI, seguros, ITV, Navidad…) con su mes. Te dice <b>cuánto apartar cada mes</b> y cómo va la hucha, y te avisa en rojo si algún mes no llegas. Puedes probarlo arriba en la <a href="#calculadora">calculadora</a>.'},
@@ -650,5 +659,18 @@ footer a{color:var(--gris)}
 </script>
 <!-- ===== Fin asistente ===== -->
 
+<script>
+(function(){
+  var m=location.search.match(/[?&]utm_content=([^&#]*)/), c=m?decodeURIComponent(m[1]).toLowerCase():'';
+  var src=(location.search.match(/[?&]utm_source=([^&#]*)/)||[])[1]||'';
+  if(/meta|facebook|instagram/.test(src)) document.querySelectorAll('.nota.etsy').forEach(function(e){e.style.display='none'});
+  if(c.indexOf('pareja')>=0){
+    document.querySelector('.hero .eyebrow').innerHTML='<i></i>Plantilla de Excel · En pareja';
+    document.querySelector('.hero h1').innerHTML='Quién ha pagado qué y quién debe a quién, <span class="mark">sin discutir</span>.';
+    document.querySelector('.hero .sub').innerHTML='Apuntáis los gastos de casa y la plantilla los reparte <b>a partes iguales o según el sueldo</b>. Además, os dice cuánto apartar al mes para el IBI y los seguros.';
+    var i=document.querySelector('.hero-mini'); if(i) i.src='img/pareja.webp'; i.style.objectPosition='50% 80%';
+  }
+})();
+</script>
 </body>
 </html>
