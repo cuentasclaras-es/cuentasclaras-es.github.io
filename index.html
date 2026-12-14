@@ -255,7 +255,7 @@ footer a{color:var(--gris)}
   <div class="promo" style="display:block">🚀 Precio de lanzamiento: <b>9,90 €</b> en vez de 14,90 €</div>
   <div class="wrap">
     <a class="marca" href="#"><img src="img/logo.png" alt="Cuentas Claras" width="34" height="34"><span class="nom">Cuentas Claras</span></a>
-    <a class="btn peq" href="pagar.html">Comprar<span class="pt"> · 9,90 €</span></a>
+    <a class="btn peq" href="https://payhip.com/buy?link=WeNMf">Comprar<span class="pt"> · 9,90 €</span></a>
   </div>
 </header>
 
@@ -268,7 +268,7 @@ footer a{color:var(--gris)}
       <p class="sub">La cuesta de enero, el IBI, el seguro del coche, la vuelta al cole… Cuentas Claras te dice <b>cuánto apartar cada mes</b> para que, cuando llegue el recibo, el dinero ya esté ahí.</p>
       <img class="hero-mini" src="img/inicio.webp" alt="Captura real de la plantilla" width="1200" height="728">
       <div class="precio"><b>9,90 €</b><span class="antes">14,90 €</span><span class="etq-promo">Precio de lanzamiento</span><small>IVA incluido · pago único</small></div>
-      <a class="btn" id="cta-hero" href="pagar.html">Quiero la plantilla <span class="flecha">→</span></a>
+      <a class="btn" id="cta-hero" href="https://payhip.com/buy?link=WeNMf">Quiero la plantilla <span class="flecha">→</span></a>
       <p class="garantia">Si no te sirve, te devuelvo el dinero en 14 días.</p>
       <div class="confianza"><span>Descarga inmediata</span><span>Vídeo tutorial</span><span>Tarjeta o PayPal</span></div>
       <p class="nota etsy">¿Prefieres comprar en Etsy? <a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">También está allí →</a></p>
@@ -414,7 +414,7 @@ footer a{color:var(--gris)}
     <div class="cierre rev">
       <h2>Este año, que no te pille nada.</h2>
       <p>Una plantilla, una cifra al mes y los pagos grandes del año bajo control.</p>
-      <a class="btn claro" href="pagar.html">Comprar por 9,90 € <span class="flecha">→</span></a>
+      <a class="btn claro" href="https://payhip.com/buy?link=WeNMf">Comprar por 9,90 € <span class="flecha">→</span></a>
       <p class="nota">IVA incluido · descarga inmediata · tarjeta o PayPal</p>
       <p class="nota etsy">También disponible en <a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">Etsy</a></p>
     </div>
@@ -429,7 +429,7 @@ footer a{color:var(--gris)}
   </div>
 </footer>
 
-<div class="pegado" id="pegado"><a class="btn" href="pagar.html">Comprar · 9,90 € <span class="flecha">→</span></a></div>
+<div class="pegado" id="pegado"><a class="btn" href="https://payhip.com/buy?link=WeNMf">Comprar · 9,90 € <span class="flecha">→</span></a></div>
 
 <dialog class="zoom" id="zoom"><button type="button" aria-label="Cerrar" id="cerrar">×</button><img id="zoomimg" alt=""></dialog>
 
@@ -534,12 +534,12 @@ footer a{color:var(--gris)}
   try{ if(camp||cont){sessionStorage.setItem('cc_camp',camp);sessionStorage.setItem('cc_cont',cont)} else {camp=sessionStorage.getItem('cc_camp')||'';cont=sessionStorage.getItem('cc_cont')||''} }catch(e){}
   function etiqueta(a){ if(a.dataset.ccOk)return; var u=a.getAttribute('href'); u+=(u.indexOf('?')<0?'?':'&')+'utm_source='+encodeURIComponent(src)+'&utm_medium=web&utm_campaign='+encodeURIComponent(camp||'landing')+(cont?'&utm_content='+encodeURIComponent(cont):''); a.setAttribute('href',u); a.dataset.ccOk='1'; }
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="pagar.html"]');
+    var a=e.target.closest&&e.target.closest('a[href*="payhip.com/buy"]');
     if(a){ etiqueta(a); ev('comprar-'+src,'Clic en Comprar ('+src+')'); }
     var c=e.target.closest&&e.target.closest('#cc-abrir, [aria-label="Abrir dudas"]');
     if(c){ ev('dudas-'+src,'Abre el asistente ('+src+')'); }
   },true);
-  document.querySelectorAll('a[href*="pagar.html"]').forEach(etiqueta);
+  document.querySelectorAll('a[href*="payhip.com/buy"]').forEach(etiqueta);
 })();
 </script>
 <script data-goatcounter="https://cuentasclaras.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -589,7 +589,7 @@ footer a{color:var(--gris)}
 
 <script>
 (function(){
-  var COMPRA='pagar.html', CORREO='cuentasclaras.es@outlook.es';
+  var COMPRA='https://payhip.com/buy?link=WeNMf', CORREO='cuentasclaras.es@outlook.es';
   var R=[
     {k:['mac','apple','macbook','imac','macos'], t:'Está hecha y probada en <b>Excel para Windows</b>. En Mac debería funcionar con Microsoft Excel (Microsoft 365 o 2016 en adelante), pero todavía no la he probado en Mac. Lo que no sirve es Numbers.'},
     {k:['google','sheets','drive','numbers','libreoffice','openoffice','calc'], t:'Necesitas <b>Microsoft Excel</b>. En Google Sheets, Numbers o LibreOffice se pierden el diseño y los botones, así que no la recomiendo ahí.'},
