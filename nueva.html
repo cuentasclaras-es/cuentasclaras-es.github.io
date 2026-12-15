@@ -119,6 +119,16 @@ footer{padding:30px 0 20px;font-size:13px;color:var(--gris);text-align:center}
 .barra .p small{display:block;font-size:12px;color:var(--gris)}
 .barra .btn{padding:14px 16px;font-size:17px}
 @media (min-width:900px){.dos{grid-template-columns:1fr 1fr}.w{max-width:720px}}
+
+/* Efectos */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:brillo 4.5s ease-in-out infinite}
+@keyframes brillo{0%,70%{left:-60%}100%{left:130%}}
+.cifra{animation:entra .6s .3s both cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.res .n.pulso{animation:pulso .35s}
+@keyframes pulso{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.btn::after,.cifra,.res .n.pulso{animation:none}}
 </style>
 </head>
 <body>
@@ -132,7 +142,7 @@ footer{padding:30px 0 20px;font-size:13px;color:var(--gris);text-align:center}
     <p class="sub" id="subtitulo">Apuntas una vez el IBI, los seguros y la Navidad. La plantilla te dice <b>cuánto apartar cada mes</b> para que, cuando llegue el recibo, el dinero ya esté ahí.</p>
     <div class="foto">
       <img id="foto" src="img/inicio-m.webp" width="780" height="430" alt="Pantalla de inicio de la plantilla Cuentas Claras con el resumen del mes">
-      <div class="cifra"><small>Aparta este mes</small><b>278 €</b></div>
+      <div class="cifra"><small>Aparta este mes</small><b><span id="cuenta">278</span> €</b></div>
     </div>
     <div class="precio"><b class="pz">9,90 €</b><span>IVA incluido · pago único, sin suscripción</span></div>
     <a class="btn comprar" href="https://payhip.com/b/WeNMf" data-sitio="portada">Quiero mi plantilla <small>→</small></a>
@@ -363,13 +373,21 @@ function fila(nombre, imp){
   var d = document.createElement('div'); d.className = 'fila';
   d.innerHTML = '<input aria-label="Pago" placeholder="Ej.: IBI"><input class="imp" inputmode="decimal" aria-label="Importe al año en euros" placeholder="€ al año"><button type="button" aria-label="Quitar">×</button>';
   d.children[0].value = nombre || ''; d.children[1].value = imp || '';
-  d.children[1].addEventListener('input', calcula);
+  d.children[1].addEventListener('input', function(){ calcula(); });
   d.children[2].addEventListener('click', function(){ d.remove(); calcula(); });
   filas.appendChild(d);
 }
 ejemplo.forEach(function(e){ fila(e[0], e[1]); });
 document.getElementById('mas').addEventListener('click', function(){ fila(); filas.lastChild.children[0].focus(); });
 calcula();
+
+/* Efecto: la cifra de la portada cuenta de 0 a 278 y el resultado de la calculadora se anima */
+var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cuenta(el, hasta, ms){ if (!el || quieto) return; var t0 = null; (function paso(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms); el.textContent = Math.round(hasta * (1 - Math.pow(1 - k, 3))).toLocaleString('es-ES'); if (k < 1) requestAnimationFrame(paso); })(performance.now()); setTimeout(function(){ el.textContent = hasta.toLocaleString('es-ES'); }, ms + 200); }
+setTimeout(function(){ cuenta(document.getElementById('cuenta'), 278, 1100); }, 350);
+var nRes = document.querySelector('.res .n'), ultimo = null;
+var calculaBase = calcula;
+calcula = function(){ calculaBase(); var v = document.getElementById('mes').textContent; if (ultimo !== null && v !== ultimo && !quieto) { nRes.classList.remove('pulso'); void nRes.offsetWidth; nRes.classList.add('pulso'); } ultimo = v; };
 </script>
 <script src="https://payhip.com/payhip.js"></script>
 <script data-goatcounter="https://cuentasclaras.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
