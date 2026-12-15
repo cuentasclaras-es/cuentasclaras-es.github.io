@@ -84,7 +84,7 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .pantalla img{border-radius:6px}
 .base{height:14px;background:linear-gradient(#D9DFDC,#B6BEBA);border-radius:0 0 18px 18px;margin:0 -4%}
 .flota{position:absolute;background:#fff;border-radius:18px;box-shadow:0 20px 40px -18px rgba(23,58,44,.45);padding:14px 16px;border:1px solid var(--linea)}
-.flota.aparta{right:-6px;bottom:-26px;min-width:190px;animation:flotar 6s ease-in-out infinite}
+.flota.aparta{left:-6px;bottom:-26px;min-width:190px;animation:flotar 6s ease-in-out infinite}
 .flota.aparta small{display:block;font-size:12px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
 .flota.aparta b{display:block;font-size:34px;font-weight:800;color:var(--verde-osc);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .flota.aparta > span{font-size:12px;color:var(--gris)}
@@ -241,9 +241,11 @@ footer a{color:var(--gris)}
   .hero h1 .mark::after{transform:none}
 }
 .hero-mini{display:none}
+.movil-hero{position:absolute;right:-34px;bottom:-46px;width:150px;height:auto;filter:drop-shadow(0 22px 30px rgba(23,58,44,.45));animation:flotar 8s -1s ease-in-out infinite;z-index:2}
+@media (max-width:759px){.movil-hero{display:none}}
 .garantia{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--verde-osc)}
 @media (max-width:759px){
-  .hero-mini{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);box-shadow:0 14px 30px -18px rgba(23,58,44,.5);margin:-4px 0 18px;height:190px;object-fit:cover;object-position:50% 0}
+  .hero-mini{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);box-shadow:0 14px 30px -18px rgba(23,58,44,.5);margin:-4px 0 18px}
   .hero .sub{margin:14px 0 18px;font-size:16px}
   .hero h1{font-size:34px}
 }
@@ -266,11 +268,11 @@ footer a{color:var(--gris)}
       <span class="eyebrow"><i></i>Plantilla de Excel · España</span>
       <h1>Que ningún recibo te pille <span class="mark">por sorpresa</span>.</h1>
       <p class="sub">La cuesta de enero, el IBI, el seguro del coche, la vuelta al cole… Cuentas Claras te dice <b>cuánto apartar cada mes</b> para que, cuando llegue el recibo, el dinero ya esté ahí.</p>
-      <img class="hero-mini" src="img/inicio.webp" alt="Captura real de la plantilla" width="1200" height="728">
+      <img class="hero-mini" src="img/hero-dos.webp" alt="La plantilla en Excel en el ordenador y su versión para el móvil" width="780" height="420">
       <div class="precio"><b>7 €</b><span class="etq-promo">Precio de lanzamiento</span><small>IVA incluido · pago único · para las 20 primeras ventas, después 9,90 €</small></div>
       <a class="btn" id="cta-hero" href="https://payhip.com/buy?link=WeNMf">Quiero la plantilla <span class="flecha">→</span></a>
       <p class="garantia">Si no te sirve, te devuelvo el dinero en 14 días.</p>
-      <div class="confianza"><span>Descarga inmediata</span><span>Vídeo tutorial</span><span>Tarjeta o PayPal</span></div>
+      <div class="confianza"><span>Excel + versión móvil</span><span>Vídeo tutorial</span><span>Tarjeta o PayPal</span></div>
       <p class="nota etsy">¿Prefieres comprar en Etsy? <a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">También está allí →</a></p>
     </div>
     <div class="escena rev">
@@ -278,6 +280,7 @@ footer a{color:var(--gris)}
         <div class="pantalla"><picture><source media="(max-width:759px)" srcset="img/inicio-m.webp" width="780" height="430"><img src="img/inicio.webp" width="1200" height="728" fetchpriority="high" alt="Página de inicio de la plantilla con lo que ha entrado, lo gastado, lo ahorrado y lo que queda"></picture></div>
         <div class="base"></div>
       </div>
+      <img class="movil-hero" src="img/movil-inicio.webp" width="300" height="601" alt="Versión para el móvil en Google Sheets">
       <div class="flota recibo"><em>JUN</em><div><strong>IBI · 380 €</strong><span class="ok">✓ Ya apartado</span></div></div>
       <div class="flota aparta"><small>Aparta este mes</small><b><span id="cuenta">278</span> €</b><span>para IBI, seguros y Navidad</span></div>
     </div>
@@ -662,7 +665,7 @@ footer a{color:var(--gris)}
     document.querySelector('.hero .eyebrow').innerHTML='<i></i>Plantilla de Excel · En pareja';
     document.querySelector('.hero h1').innerHTML='Quién ha pagado qué y quién debe a quién, <span class="mark">sin discutir</span>.';
     document.querySelector('.hero .sub').innerHTML='Apuntáis los gastos de casa y la plantilla los reparte <b>a partes iguales o según el sueldo</b>. Además, os dice cuánto apartar al mes para el IBI y los seguros.';
-    var i=document.querySelector('.hero-mini'); if(i) i.src='img/pareja.webp'; i.style.objectPosition='50% 80%';
+    var i=document.querySelector('.hero-mini'); if(i) i.src='img/pareja.webp'; i.style.objectPosition='50% 80%'; i.style.height='190px'; i.style.objectFit='cover';
   }
 })();
 </script>
