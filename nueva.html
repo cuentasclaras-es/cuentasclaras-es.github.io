@@ -48,6 +48,7 @@ h3{font-size:18px;line-height:1.25}
 .confia{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .confia div{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.3}
 .confia div::before{content:"✓ ";color:var(--verde);font-weight:800}
+.lanza{font-size:15px;color:var(--osc);background:#fff;border:1px dashed #9CC9B5;border-radius:10px;padding:8px 12px;margin:-4px 0 14px}
 .movil{margin-top:14px;background:var(--melo);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
 
 /* Antes y después */
@@ -145,6 +146,7 @@ footer{padding:30px 0 20px;font-size:13px;color:var(--gris);text-align:center}
       <div class="cifra"><small>Aparta este mes</small><b><span id="cuenta">278</span> €</b></div>
     </div>
     <div class="precio"><b class="pz">7 €</b><span>IVA incluido · pago único, sin suscripción</span></div>
+    <p class="lanza">Precio de lanzamiento para las <b>20 primeras ventas</b>. Después, 9,90 €.</p>
     <a class="btn comprar" href="https://payhip.com/b/WeNMf" data-sitio="portada">Quiero mi plantilla <small>→</small></a>
     <div class="confia">
       <div>Descarga al momento</div>
@@ -277,9 +279,10 @@ footer{padding:30px 0 20px;font-size:13px;color:var(--gris);text-align:center}
         <li>Pago único: es tuya para siempre</li>
       </ul>
       <div class="precio" style="margin-top:14px"><b class="pz">7 €</b><span>IVA incluido</span></div>
+      <p class="lanza">Precio de lanzamiento para las 20 primeras ventas. Después, 9,90 €. Menos de lo que te cuesta un recargo por un recibo devuelto.</p>
       <a class="btn comprar" href="https://payhip.com/b/WeNMf" data-sitio="oferta">Quiero mi plantilla <small>→</small></a>
       <p class="bajo">Pago seguro con Payhip: tarjeta, PayPal, Google Pay o Apple Pay.</p>
-      <div class="gar"><b>🛡️</b><span><b style="font-size:inherit">Garantía de 14 días.</b> Si no te sirve, me escribes y te devuelvo el dinero, sin tener que explicar el motivo.</span></div>
+      <div class="gar"><b>🛡️</b><span><b style="font-size:inherit">Garantía de 14 días.</b> Si no te sirve, me escribes y te devuelvo los 7 €, sin tener que explicar el motivo.</span></div>
     </div>
   </div>
 </section>
@@ -291,7 +294,7 @@ footer{padding:30px 0 20px;font-size:13px;color:var(--gris);text-align:center}
     <details><summary>¿Qué necesito para usarla?</summary><p>Microsoft Excel en un ordenador (Microsoft 365 o Excel 2016 o posterior). Está hecha y probada en Excel para Windows. No funciona en Google Sheets, Numbers ni en la app del móvil.</p></details>
     <details><summary>¿Y en Mac?</summary><p>Usa Excel para Mac de Microsoft 365, pero todavía no la he probado en Mac. Si la compras y no te funciona, te devuelvo el dinero.</p></details>
     <details><summary>Estoy en el móvil. ¿Puedo comprarla ahora?</summary><p>Sí. Al pagar te llega un correo con el enlace de descarga. Lo abres cuando estés en el ordenador.</p></details>
-    <details><summary>¿Es un pago único?</summary><p>Sí. Pagas <span class="pz">7 €</span> con IVA una vez y la plantilla es tuya. Sin suscripciones.</p></details>
+    <details><summary>¿Es un pago único?</summary><p>Sí. Pagas <span class="pz">7 €</span> con IVA una vez y la plantilla es tuya (precio para las 20 primeras ventas; después, 9,90 €). Sin suscripciones.</p></details>
     <details><summary>No sé de Excel. ¿Me voy a liar?</summary><p>No hace falta saber fórmulas. Solo escribes en las casillas blancas, y el vídeo de 3 minutos te enseña a rellenarla.</p></details>
     <details><summary>¿Sirve si no tengo pagas extra?</summary><p>Sí. En Ajustes eliges 12 o 14 pagas y la plantilla se adapta.</p></details>
     <details><summary>¿Mis datos van a algún sitio?</summary><p>No. Es un archivo que se queda en tu ordenador. No se conecta a internet ni a tu banco.</p></details>
@@ -325,7 +328,7 @@ footer{padding:30px 0 20px;font-size:13px;color:var(--gris);text-align:center}
 
 <script>
 /* Precio: cambiar aquí y se cambia en toda la página */
-var PRECIO = '7 €';
+var PRECIO = '7 €'; /* lanzamiento: 20 primeras ventas, después 9,90 € */
 document.querySelectorAll('.pz').forEach(function(e){ e.textContent = PRECIO; });
 
 /* Lectura de la URL (anuncio de origen) */
