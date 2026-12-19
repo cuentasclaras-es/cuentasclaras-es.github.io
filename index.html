@@ -361,6 +361,18 @@ footer a{color:var(--gris)}
   </div>
 </section>
 
+<section style="padding-top:0" id="a-mano">
+  <div class="wrap">
+    <h2 class="rev">¿Por qué apuntar tú los gastos?</h2>
+    <p class="sub rev d1">Porque lo que apuntas, lo ves. Las apps que lo recogen todo solas son cómodas, pero es fácil no mirarlas nunca.</p>
+    <div class="sustos">
+      <div class="susto rev"><div class="emoji">⏱️</div><h3>Unos 2 minutos al día</h3><p>Apuntas cada gasto con desplegables, en el ordenador o en el móvil. La plantilla hace las cuentas.</p></div>
+      <div class="susto rev d1"><div class="emoji">👀</div><h3>El caso de David</h3><p>Al apuntarlo todo vio en qué se le iba el dinero: su ocio bajó de unos 470 € a unos 160 € al mes en 2026. Cifras reales de sus cuentas.</p></div>
+      <div class="susto rev d2"><div class="emoji">📚</div><h3>Lo que dicen los estudios</h3><p>Quien registra sus gastos a mano es más consciente de en qué gasta que quien deja que una app los recoja sola (<a href="https://www.consumerinterests.org/assets/docs/CIA/CIA2023/ZhangYilingCIA2023.pdf" rel="noopener" target="_blank">Zhang, Univ. de Wisconsin-Madison, 2023</a>). Y escribir lo que pagas frena las compras siguientes (<a href="https://ideas.repec.org/a/oup/jconrs/v27y2001i4p460-74.html" rel="noopener" target="_blank">Soman, Journal of Consumer Research, 2001</a>).</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <h2 class="rev">Qué incluye</h2>
@@ -539,7 +551,9 @@ footer a{color:var(--gris)}
   function ev(path,title){ var t=0;(function go(){ if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:path,title:title,event:true})} else if(t++<20){setTimeout(go,250)} })() }
   var camp=q('utm_campaign'), cont=q('utm_content');
   try{ if(camp||cont){sessionStorage.setItem('cc_camp',camp);sessionStorage.setItem('cc_cont',cont)} else {camp=sessionStorage.getItem('cc_camp')||'';cont=sessionStorage.getItem('cc_cont')||''} }catch(e){}
-  function etiqueta(a){ if(a.dataset.ccOk)return; var u=a.getAttribute('href'); u+=(u.indexOf('?')<0?'?':'&')+'utm_source='+encodeURIComponent(src)+'&utm_medium=web&utm_campaign='+encodeURIComponent(camp||'landing')+(cont?'&utm_content='+encodeURIComponent(cont):''); a.setAttribute('href',u); a.dataset.ccOk='1'; }
+  var fbc=(location.search.match(/[?&]fbclid=([^&#]*)/)||[])[1]||'';
+  try{ if(fbc){sessionStorage.setItem('cc_fbclid',fbc)} else {fbc=sessionStorage.getItem('cc_fbclid')||''} }catch(e){}
+  function etiqueta(a){ if(a.dataset.ccOk)return; var u=a.getAttribute('href'); u+=(u.indexOf('?')<0?'?':'&')+'utm_source='+encodeURIComponent(src)+'&utm_medium=web&utm_campaign='+encodeURIComponent(camp||'landing')+(cont?'&utm_content='+encodeURIComponent(cont):'')+(fbc?'&fbclid='+fbc:''); a.setAttribute('href',u); a.dataset.ccOk='1'; }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href*="payhip.com/buy"]');
     if(a){ etiqueta(a); ev('comprar-'+src,'Clic en Comprar ('+src+')'); }
