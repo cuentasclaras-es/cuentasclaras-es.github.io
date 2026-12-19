@@ -157,17 +157,15 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
 
 /* Cuadrícula */
 .bento{display:grid;gap:16px;margin-top:30px}
-.caja{position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s;text-align:left;font:inherit;color:inherit;padding:0}
-.caja:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(23,58,44,.55)}
+.caja{position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;color:inherit;padding:0}
 .caja figure{aspect-ratio:16/10;overflow:hidden;background:var(--menta-2);border-bottom:1px solid var(--linea)}
-.caja figure img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s ease}
-.caja:hover figure img{transform:scale(1.04)}
+.caja figure img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.caja.c2 figure{aspect-ratio:4/5}
 .caja .txt{padding:18px 20px 22px}
 .caja p{color:var(--gris);margin-top:6px;font-size:16px}
 .caja .lupa{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .caja .tag{display:inline-block;background:var(--melocoton);color:#9A5A1E;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
 .caja.texto{cursor:default;background:var(--verde-osc);color:#fff;border-color:var(--verde-osc);padding:24px}
-.caja.texto:hover{transform:none;box-shadow:none}
 .caja.texto ul{list-style:none;display:grid;gap:10px;margin-top:12px}
 .caja.texto li{padding-left:26px;position:relative;color:#D7EDE3}
 .caja.texto li::before{content:"✓";position:absolute;left:0;color:#BFE6D5;font-weight:800}
@@ -224,7 +222,6 @@ footer a{color:var(--gris)}
   .bento{grid-template-columns:repeat(6,1fr)}
   .bento .c1{grid-column:span 4}.bento .c2{grid-column:span 2}
   .bento .c3{grid-column:span 2}.bento .c4{grid-column:span 2}.bento .c5{grid-column:span 2}
-  .bento .c2 figure{aspect-ratio:auto;height:calc(100% - 140px);min-height:220px}
   .dos{grid-template-columns:1fr 1fr}
   .pegado{display:none}
   footer{padding-bottom:36px}
@@ -376,12 +373,12 @@ footer a{color:var(--gris)}
 <section>
   <div class="wrap">
     <h2 class="rev">Qué incluye</h2>
-    <p class="sub rev d1">Capturas reales de la plantilla, con datos de ejemplo. Toca una para verla en grande.</p>
+    <p class="sub rev d1">Así se ve la plantilla en Excel, con datos de ejemplo. Toca una para verla en grande.</p>
     <div class="bento">
-      <button class="caja c1 rev" type="button" data-zoom="img/anuales.webp"><span class="lupa">⤢</span><figure><img src="img/anuales.webp" width="1200" height="566" loading="lazy" alt="Hoja de gastos anuales"></figure><div class="txt"><span class="tag">La que más ayuda</span><h3>Gastos anuales</h3><p>Cada pago del año con lo que hay que apartar cada mes y la hucha mes a mes.</p></div></button>
-      <button class="caja c2 rev d1" type="button" data-zoom="img/pareja.webp"><span class="lupa">⤢</span><figure><img src="img/pareja.webp" width="690" height="728" loading="lazy" alt="Hoja de pareja"></figure><div class="txt"><h3>Pareja</h3><p>Quién debe a quién, sin discusiones.</p></div></button>
-      <button class="caja c3 rev" type="button" data-zoom="img/resumen.webp"><span class="lupa">⤢</span><figure><img src="img/resumen.webp" width="1108" height="563" loading="lazy" alt="Resumen del mes"></figure><div class="txt"><h3>Resumen del mes</h3><p>Presupuesto por categoría y cuánto te queda.</p></div></button>
-      <button class="caja c4 rev d1" type="button" data-zoom="img/reto.webp"><span class="lupa">⤢</span><figure><img src="img/reto.webp" width="1200" height="591" loading="lazy" alt="Reto de las 52 semanas"></figure><div class="txt"><h3>Reto de 52 semanas</h3><p>Marca ✓ cada semana y mira cómo crece.</p></div></button>
+      <button class="caja c1 rev" type="button" data-zoom="img/xl-anuales.webp"><span class="lupa">⤢</span><figure><img src="img/xl-anuales.webp" width="2000" height="1250" loading="lazy" alt="Hoja de gastos anuales"></figure><div class="txt"><span class="tag">La que más ayuda</span><h3>Gastos anuales</h3><p>Cada pago del año con lo que hay que apartar cada mes y la hucha mes a mes.</p></div></button>
+      <button class="caja c2 rev d1" type="button" data-zoom="img/xl-pareja.webp"><span class="lupa">⤢</span><figure><img src="img/xl-pareja.webp" width="1280" height="1600" loading="lazy" alt="Hoja de pareja"></figure><div class="txt"><h3>Pareja</h3><p>Quién debe a quién, sin discusiones.</p></div></button>
+      <button class="caja c3 rev" type="button" data-zoom="img/xl-resumen.webp"><span class="lupa">⤢</span><figure><img src="img/xl-resumen.webp" width="2000" height="1250" loading="lazy" alt="Resumen del mes"></figure><div class="txt"><h3>Resumen del mes</h3><p>Presupuesto por categoría y cuánto te queda.</p></div></button>
+      <button class="caja c4 rev d1" type="button" data-zoom="img/xl-reto.webp"><span class="lupa">⤢</span><figure><img src="img/xl-reto.webp" width="2000" height="1250" loading="lazy" alt="Reto de las 52 semanas"></figure><div class="txt"><h3>Reto de 52 semanas</h3><p>Marca ✓ cada semana y mira cómo crece.</p></div></button>
       <div class="caja texto c5 rev d2"><h3>Y además</h3><ul><li><b>Movimientos:</b> hasta 5.000, con desplegables</li><li><b>Tu año:</b> con las pagas extra</li><li><b>Tarjetas y deudas:</b> cuándo terminas y cuánto pagas</li><li>Hojas protegidas: no rompes nada</li></ul></div>
     </div>
   </div>
