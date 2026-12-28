@@ -203,7 +203,8 @@ dialog.zoom button{position:fixed;top:14px;right:14px;width:44px;height:44px;bor
 .cierre h2{color:#fff;position:relative}
 .cierre p{color:#D7EDE3;max-width:560px;margin:0 auto 28px;position:relative}
 .cierre .nota{color:#BFE6D5}
-.nota.etsy a{color:inherit;font-weight:600}
+.nota.etsy{margin:4px 0 0}
+.nota.etsy a{display:inline-block;padding:8px 0;color:inherit;font-weight:600}
 footer{padding:28px 0 96px;color:var(--gris);font-size:14px;text-align:center}
 footer a{color:var(--gris)}
 
@@ -272,10 +273,10 @@ footer a{color:var(--gris)}
       <img class="hero-mini" src="img/hero-dos.webp" alt="La plantilla en Excel en el ordenador y su versión para el móvil" width="780" height="420">
       <div class="precio"><b>7 €</b><span class="etq-promo">Precio de lanzamiento</span><small>IVA incluido · pago único · para las 20 primeras ventas, después 9,90 €</small></div>
       <a class="btn" id="cta-hero" href="https://payhip.com/buy?link=WeNMf">Quiero la plantilla <span class="flecha">→</span></a>
+      <p class="nota etsy"><a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">¿Prefieres comprar en Etsy?</a></p>
       <p class="garantia">Si no te sirve, te devuelvo el dinero en 14 días.</p>
       <p class="nota autor">La he hecho yo, David, y la uso en casa desde principios de 2026. Pago seguro con Payhip (PayPal o Stripe).</p>
       <div class="confianza"><span>Excel + versión móvil</span><span>Vídeo tutorial</span><span>Tarjeta o PayPal</span></div>
-      <p class="nota etsy">¿Prefieres comprar en Etsy? <a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">También está allí →</a></p>
     </div>
     <div class="escena rev">
       <div class="portatil">
@@ -446,9 +447,9 @@ footer a{color:var(--gris)}
       <h2>Este año, que no te pille nada.</h2>
       <p>Una plantilla, una cifra al mes y los pagos grandes del año bajo control.</p>
       <a class="btn claro" href="https://payhip.com/buy?link=WeNMf">Comprar por 7 € <span class="flecha">→</span></a>
+      <p class="nota etsy"><a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">¿Prefieres comprar en Etsy?</a></p>
       <p class="nota">IVA incluido · descarga inmediata · tarjeta o PayPal</p>
       <p class="nota">Hecha por David, que la usa en casa desde principios de 2026.</p>
-      <p class="nota etsy">También disponible en <a href="https://cuentasclarasexceles.etsy.com/es/listing/4628373248" rel="noopener">Etsy</a></p>
     </div>
   </div>
 </section>
@@ -558,6 +559,9 @@ footer a{color:var(--gris)}
     if(a){ etiqueta(a); ev('comprar-'+src,'Clic en Comprar ('+src+')');
       var b=a.closest('.top')?'arriba':a.closest('.hero')?'portada':a.closest('.pegado')?'barra-movil':a.closest('.cierre')?'final':'asistente';
       ev('boton-'+b+'-'+src,'Botón de Comprar: '+b+' ('+src+')'); }
+    var t=e.target.closest&&e.target.closest('a[href*="etsy.com"]');
+    if(t){ ev('comprar-etsy-'+src,'Clic en Comprar en Etsy ('+src+')');
+      ev('boton-etsy-'+(t.closest('.hero')?'portada':'final')+'-'+src,'Enlace a Etsy: '+(t.closest('.hero')?'portada':'final')+' ('+src+')'); }
     var c=e.target.closest&&e.target.closest('#cc-abrir, [aria-label="Abrir dudas"]');
     if(c){ ev('dudas-'+src,'Abre el asistente ('+src+')'); }
   },true);
@@ -705,8 +709,6 @@ footer a{color:var(--gris)}
 <script>
 (function(){
   var m=location.search.match(/[?&]utm_content=([^&#]*)/), c=m?decodeURIComponent(m[1]).toLowerCase():'';
-  var src=(location.search.match(/[?&]utm_source=([^&#]*)/)||[])[1]||'';
-  if(/meta|facebook|instagram/.test(src)) document.querySelectorAll('.nota.etsy').forEach(function(e){e.style.display='none'});
   if(c.indexOf('pareja')>=0){
     document.querySelector('.hero .eyebrow').innerHTML='<i></i>Plantilla de Excel · En pareja';
     document.querySelector('.hero h1').innerHTML='Quién ha pagado qué y quién debe a quién, <span class="mark">sin discutir</span>.';
