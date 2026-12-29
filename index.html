@@ -241,6 +241,21 @@ footer a{color:var(--gris)}
   .hero h1 .mark::after{transform:none}
 }
 .hero-mini{display:none}
+.dentro{display:none}
+@media (max-width:759px){
+  .hero-mini{display:none!important}
+  .dentro{display:block;margin:-4px 0 16px;min-width:0}
+  .dentro-tit{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:6px}
+  .dentro-tit span{color:var(--gris);font-size:13px}
+  .dentro-pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .dentro-pista::-webkit-scrollbar{display:none}
+  .dentro-f{flex:0 0 88%;min-width:0;scroll-snap-align:start;border:1px solid var(--linea);border-radius:14px;background:#fff;padding:0;overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;color:inherit;box-shadow:0 14px 30px -20px rgba(23,58,44,.5)}
+  .dentro-f img{width:100%;height:190px;object-fit:cover;object-position:left top;display:block}
+  .dentro-f span{display:block;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.3;border-top:1px solid var(--linea)}
+  .dentro-puntos{display:flex;justify-content:center;gap:6px;margin-top:8px}
+  .dentro-puntos i{width:7px;height:7px;border-radius:50%;background:var(--linea)}
+  .dentro-puntos i.on{background:var(--verde-osc)}
+}
 .movil-hero{position:absolute;right:-34px;bottom:-46px;width:150px;height:auto;filter:drop-shadow(0 22px 30px rgba(23,58,44,.45));animation:flotar 8s -1s ease-in-out infinite;z-index:2}
 @media (max-width:759px){.movil-hero{display:none}}
 .garantia{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--verde-osc)}
@@ -269,7 +284,17 @@ footer a{color:var(--gris)}
       <span class="eyebrow"><i></i>Plantilla de Excel · España</span>
       <h1>Que ningún recibo te pille <span class="mark">por sorpresa</span>.</h1>
       <p class="sub">La cuesta de enero, el IBI, el seguro del coche, la vuelta al cole… Cuentas Claras te dice <b>cuánto apartar cada mes</b> para que, cuando llegue el recibo, el dinero ya esté ahí.</p>
-      <img class="hero-mini" src="img/hero-dos.webp" alt="La plantilla en Excel en el ordenador y su versión para el móvil" width="780" height="420">
+      <div class="dentro" aria-label="La plantilla por dentro">
+        <div class="dentro-tit"><b>Mírala por dentro</b><span>Desliza →</span></div>
+        <div class="dentro-pista" id="dentro">
+          <button type="button" class="dentro-f" data-zoom="img/hero-dos.webp" data-hoja="hero-dos"><img src="img/hero-dos.webp" width="780" height="420" alt="Excel en el ordenador y versión para el móvil"><span>Excel en el ordenador y versión para el móvil</span></button>
+          <button type="button" class="dentro-f" data-zoom="img/xl-anuales.webp" data-hoja="dentro-anuales"><img src="img/dentro-anuales.webp" width="780" height="488" loading="lazy" alt="Cuánto apartar al mes para cada recibo del año"><span>Cuánto apartar al mes para cada recibo del año</span></button>
+          <button type="button" class="dentro-f" data-zoom="img/xl-pareja.webp" data-hoja="dentro-pareja"><img src="img/dentro-pareja.webp" width="780" height="975" loading="lazy" alt="En pareja: quién ha pagado qué y quién debe a quién"><span>En pareja: quién ha pagado qué y quién debe a quién</span></button>
+          <button type="button" class="dentro-f" data-zoom="img/xl-resumen.webp" data-hoja="dentro-resumen"><img src="img/dentro-resumen.webp" width="780" height="488" loading="lazy" alt="Tu mes: presupuesto por categoría y lo que te queda"><span>Tu mes: presupuesto por categoría y lo que te queda</span></button>
+          <button type="button" class="dentro-f" data-zoom="img/xl-reto.webp" data-hoja="dentro-reto"><img src="img/dentro-reto.webp" width="780" height="488" loading="lazy" alt="Reto de 52 semanas para ahorrar"><span>Reto de 52 semanas para ahorrar</span></button>
+        </div>
+        <div class="dentro-puntos" id="dentro-puntos"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
       <div class="precio"><b>7 €</b><span class="etq-promo">Precio de lanzamiento</span><small>IVA incluido · pago único · para las 20 primeras ventas, después 9,90 €</small></div>
       <a class="btn" id="cta-hero" href="https://payhip.com/buy?link=WeNMf">Quiero la plantilla <span class="flecha">→</span></a>
       <p class="garantia">Si no te sirve, te devuelvo el dinero en 14 días.</p>
@@ -711,8 +736,19 @@ footer a{color:var(--gris)}
     document.querySelector('.hero .eyebrow').innerHTML='<i></i>Plantilla de Excel · En pareja';
     document.querySelector('.hero h1').innerHTML='Quién ha pagado qué y quién debe a quién, <span class="mark">sin discutir</span>.';
     document.querySelector('.hero .sub').innerHTML='Apuntáis los gastos de casa y la plantilla los reparte <b>a partes iguales o según el sueldo</b>. Además, os dice cuánto apartar al mes para el IBI y los seguros.';
-    var i=document.querySelector('.hero-mini'); if(i) i.src='img/pareja.webp'; i.style.objectPosition='50% 80%'; i.style.height='190px'; i.style.objectFit='cover';
+    var i=document.querySelector('.hero-mini'); if(i) i.src='img/pareja.webp'; var dp=document.getElementById('dentro'), fp=dp&&dp.querySelector('[data-hoja="dentro-pareja"]'); if(fp){ dp.insertBefore(fp, dp.firstChild); dp.scrollLeft=0; }
   }
+})();
+</script>
+
+<script>
+/* Carrusel «Mírala por dentro» (móvil): puntos y medición de cuántas hojas se ven */
+(function(){
+  var p=document.getElementById('dentro'), d=document.getElementById('dentro-puntos'); if(!p||!d) return;
+  var f=[].slice.call(p.children), pts=[].slice.call(d.children), vistas={};
+  function marca(){ var i=Math.round(p.scrollLeft/(f[0].offsetWidth+10)); pts.forEach(function(e,k){e.classList.toggle('on',k===i)});
+    if(i>0&&!vistas[i]){ vistas[i]=1; if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:'dentro-ve-'+(i+1),title:'Carrusel por dentro: hoja '+(i+1),event:true}); } }
+  p.addEventListener('scroll',function(){ clearTimeout(p._t); p._t=setTimeout(marca,120); },{passive:true}); marca();
 })();
 </script>
 </body>
